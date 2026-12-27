@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shadowhorn-io.github.io/sitemap.xml
+Sitemap: https://shadowhorn-project.github.io/sitemap.xml

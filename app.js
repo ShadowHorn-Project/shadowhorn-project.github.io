@@ -2,7 +2,7 @@
   "use strict";
 
   // 1. Live GitHub star count (graceful fallback if rate-limited)
-  fetch("https://api.github.com/repos/ShadowHorn-io/ShadowHorn")
+  fetch("https://api.github.com/repos/shadowhorn-project/ShadowHorn")
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) {
       if (!data || typeof data.stargazers_count !== "number") return;
