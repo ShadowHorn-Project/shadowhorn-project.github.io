@@ -3,238 +3,246 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Documentation — ShadowHorn OSINT &amp; Threat Intelligence Platform</title>
-  <meta name="description" content="Complete ShadowHorn documentation: Docker &amp; manual installation, free-tier API key setup, 11-page UI walkthrough, query syntax, local FLAN AI setup, and troubleshooting." />
+  <title>Documentation — ShadowHorn OSINT &amp; Cyber Threat Intelligence Platform</title>
+  <meta name="description" content="ShadowHorn v1.2.0 documentation: one-line Go CLI install, Docker Compose setup, terminal scan commands, 454-site username recon, Unified Target Profiler, Entity Graph Cases, multi-provider AI setup, and live Docker smoke testing." />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#050811" />
+  <meta name="theme-color" content="#090a0e" />
   <link rel="canonical" href="https://shadowhorn-io.github.io/docs.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="ShadowHorn Documentation — Setup, API Keys &amp; Walkthrough" />
-  <meta property="og:description" content="Deploy ShadowHorn with Docker Compose, configure free-tier OSINT/CTI API keys, and run AI-correlated investigations." />
+  <meta property="og:title" content="ShadowHorn v1.2.0 Documentation — CLI, Docker, API Keys &amp; Testing" />
+  <meta property="og:description" content="Deploy ShadowHorn via one-line CLI or Docker Compose, configure optional free-tier OSINT/CTI/AI keys, and run terminal or web investigations." />
   <meta property="og:url" content="https://shadowhorn-io.github.io/docs.html" />
   <meta property="og:image" content="https://shadowhorn-io.github.io/og-image.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-aurora" aria-hidden="true"></div>
-
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="./">
         <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="d-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#22d3ee"/>
-              <stop offset="100%" stop-color="#6366f1"/>
-            </linearGradient>
-          </defs>
-          <path d="M16 14C12 18 11 25 16 30L18 28C16 24 16.5 20 19 17L16 14Z" fill="url(#d-grad)"/>
-          <path d="M48 14C52 18 53 25 48 30L46 28C48 24 47.5 20 45 17L48 14Z" fill="url(#d-grad)"/>
-          <path d="M32 14L48 21V33C48 43.5 41 51.5 32 55C23 51.5 16 43.5 16 33V21L32 14Z" stroke="url(#d-grad)" stroke-width="3.2" fill="#0d1526"/>
-          <circle cx="32" cy="34" r="3" fill="#22d3ee"/>
+          <path d="M16 14C12 18 11 25 16 30L18 28C16 24 16.5 20 19 17L16 14Z" fill="#e4e4e7"/>
+          <path d="M48 14C52 18 53 25 48 30L46 28C48 24 47.5 20 45 17L48 14Z" fill="#e4e4e7"/>
+          <path d="M32 14L48 21V33C48 43.5 41 51.5 32 55C23 51.5 16 43.5 16 33V21L32 14Z" stroke="#e4e4e7" stroke-width="3.2" fill="#11131a"/>
+          <circle cx="32" cy="34" r="3" fill="#60a5fa"/>
         </svg>
         <span>ShadowHorn</span>
-        <span class="brand-badge">Docs</span>
+        <span class="version-pill">Docs v1.2.0</span>
       </a>
 
       <nav class="nav-links" aria-label="Documentation Navigation">
         <a href="./">Home</a>
-        <a href="#installation">Installation</a>
+        <a href="#installation">Install</a>
+        <a href="#cli">CLI</a>
         <a href="#api-keys">API Keys</a>
-        <a href="#walkthrough">Walkthrough</a>
-        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#testing">Testing</a>
       </nav>
 
       <div class="nav-actions">
         <a class="btn btn-primary btn-sm" href="https://github.com/ShadowHorn-io/ShadowHorn" target="_blank" rel="noopener">
-          GitHub ★ <span data-gh-stars>15</span>
+          <span>GitHub</span>
+          <span class="star-count" data-gh-stars>15</span>
         </a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">Menu</button>
       </div>
     </div>
     <div class="mobile-menu" id="mobileMenu">
-      <a href="./">← Back to Home</a>
+      <a href="./">&larr; Back to Home</a>
       <a href="#installation">Installation</a>
-      <a href="#api-keys">Free-Tier API Keys</a>
-      <a href="#walkthrough">11-Page Walkthrough</a>
-      <a href="#docker-commands">Docker Commands</a>
+      <a href="#cli">CLI Reference</a>
+      <a href="#api-keys">Optional API Keys</a>
+      <a href="#modules">Web Modules</a>
+      <a href="#testing">Testing &amp; Smoke Suite</a>
       <a href="#troubleshooting">Troubleshooting</a>
     </div>
   </header>
 
   <main class="container docs-layout">
-    <aside class="docs-sidebar" aria-label="Documentation Sections">
+    <aside class="docs-sidebar" aria-label="Documentation sections">
       <h4>Getting Started</h4>
-      <a href="#installation">Docker &amp; Manual Install</a>
-      <a href="#first-login">First Login &amp; Credentials</a>
-      <a href="#api-keys">Free-Tier API Keys</a>
+      <a href="#installation">CLI &amp; Docker Install</a>
+      <a href="#credentials">Credentials &amp; Auth</a>
+      <a href="#api-keys">Optional API Keys</a>
 
       <h4>Using ShadowHorn</h4>
-      <a href="#walkthrough">11-Page UI Walkthrough</a>
-      <a href="#query-syntax">Multi-Handle Query Syntax</a>
-      <a href="#correlation-modes">AI Correlation &amp; FLAN</a>
+      <a href="#cli">Terminal CLI Commands</a>
+      <a href="#modules">Web UI Modules</a>
+      <a href="#query-syntax">Per-Platform Alias Syntax</a>
 
       <h4>Operations</h4>
-      <a href="#docker-commands">Docker Commands &amp; Sizes</a>
+      <a href="#offline-ai">Offline Local FLAN AI</a>
+      <a href="#testing">Unit &amp; Docker E2E Tests</a>
       <a href="#troubleshooting">Troubleshooting</a>
     </aside>
 
     <article class="docs-article">
       <section>
-        <span class="section-kicker">ShadowHorn v1.0.0 Documentation</span>
-        <h1>Deploy &amp; Master ShadowHorn</h1>
-        <p>Everything you need to self-host ShadowHorn, configure free-tier OSINT and CTI API keys, run multi-source investigations, and generate executive reports.</p>
+        <span class="kicker">ShadowHorn v1.2.0 Documentation</span>
+        <h1>Deploy and operate ShadowHorn</h1>
+        <p style="color:var(--text-muted);">Step-by-step reference for installing via the Go CLI or Docker Compose, running keyless recon, configuring optional AI/CTI keys, and verifying your stack.</p>
       </section>
 
       <section id="installation">
         <h2>Installation</h2>
-        <h3>Docker Compose (Recommended)</h3>
-        <p>ShadowHorn runs as three containers: React/Nginx frontend (<code>:8080</code>), Python 3.13 Flask/Gunicorn backend (<code>:5000</code>), and MongoDB 7.</p>
-        <div class="code-card" style="margin-bottom: 18px;">
+        <h3>1. One-Line Go CLI (Recommended)</h3>
+        <p style="color:var(--text-muted);">No Python, Node, or git clone needed on the host. On Linux/Kali, <code>shadowhorn</code> checks Docker and Compose v2 and can guide you through installation if missing.</p>
+        <div class="code-card">
           <div class="code-head">
-            <span>Standard Build (OpenRouter AI • ~1.35 GB)</span>
-            <button class="copy-btn" type="button" data-copy-target="doc-docker">Copy</button>
+            <span>Linux / Kali / macOS</span>
+            <button class="copy-btn" type="button" data-copy="doc-cli-unix">Copy</button>
           </div>
-          <pre class="code-body" id="doc-docker">git clone https://github.com/ShadowHorn-io/ShadowHorn.git
+          <pre class="code-body" id="doc-cli-unix">curl -fsSL https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/scripts/install.sh | sh
+shadowhorn</pre>
+        </div>
+
+        <div class="code-card">
+          <div class="code-head">
+            <span>Windows PowerShell</span>
+            <button class="copy-btn" type="button" data-copy="doc-cli-win">Copy</button>
+          </div>
+          <pre class="code-body" id="doc-cli-win">irm https://raw.githubusercontent.com/ShadowHorn-io/ShadowHorn/main/scripts/install.ps1 | iex
+shadowhorn</pre>
+        </div>
+
+        <h3>2. Docker Compose (From Source)</h3>
+        <div class="code-card">
+          <div class="code-head">
+            <span>Clone &amp; Build Locally</span>
+            <button class="copy-btn" type="button" data-copy="doc-compose">Copy</button>
+          </div>
+          <pre class="code-body" id="doc-compose">git clone https://github.com/ShadowHorn-io/ShadowHorn.git
 cd ShadowHorn
-docker compose build
-docker compose up -d</pre>
-        </div>
-
-        <h3>Offline Build with Local FLAN AI</h3>
-        <p>Includes <code>torch</code>, <code>transformers</code>, and <code>sentence-transformers</code> for completely offline correlation using <code>flan-t5-small</code> (requires 4 GB+ free RAM; single Gunicorn worker prevents duplicate model loading).</p>
-        <div class="code-card">
-          <div class="code-head">
-            <span>Offline AI Build (~6.55 GB)</span>
-            <button class="copy-btn" type="button" data-copy-target="doc-flan">Copy</button>
-          </div>
-          <pre class="code-body" id="doc-flan">INSTALL_LOCAL_AI=true docker compose build --no-cache
-GUNICORN_WORKERS=1 GUNICORN_TIMEOUT=600 docker compose up -d</pre>
+docker compose up -d --build</pre>
         </div>
       </section>
 
-      <section id="first-login">
-        <h2>First Login &amp; Credentials</h2>
-        <p>Open <code>http://localhost:8080</code> (Docker) or <code>http://localhost:5173</code> (manual dev mode).</p>
+      <section id="credentials">
+        <h2>Credentials &amp; First Login</h2>
         <ul>
-          <li><strong>Default username:</strong> <code>shadowhorn</code></li>
-          <li><strong>Default password:</strong> <code>ShadowHorn@2026</code></li>
-          <li>On first login, ShadowHorn enforces an immediate password change and maintains your session via JWT.</li>
+          <li><strong>CLI installs:</strong> <code>shadowhorn</code> generates a unique random admin password stored in <code>~/.shadowhorn/</code>. Reveal it anytime with <code>shadowhorn creds --reveal</code> or rotate it with <code>shadowhorn creds reset</code>.</li>
+          <li><strong>Raw Docker Compose:</strong> Open <code>http://localhost:8080</code> and sign in with <code>shadowhorn</code> / <code>ShadowHorn@2026</code> (forced password change on first login).</li>
         </ul>
       </section>
 
-      <section id="api-keys">
-        <h2>Free-Tier API Keys</h2>
-        <p>All keys are configured inside the UI under <strong>Settings → API Key Configuration</strong> and stored in MongoDB. <strong>abuse.ch</strong>, <strong>NVD / CVE</strong>, <strong>Reddit</strong>, <strong>Medium</strong>, <strong>StackOverflow</strong>, <strong>Snapchat</strong>, and <strong>DuckDuckGo</strong> require <strong>no API key at all</strong>.</p>
-        <div class="table-wrap" style="margin-bottom: 16px;">
-          <table>
-            <thead>
-              <tr>
-                <th>Service</th>
-                <th>Tier</th>
-                <th>Free Limit</th>
-                <th>Where to Get Key</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>OpenRouter</strong></td><td>Free models</td><td>6 free correlation models</td><td><a href="https://openrouter.ai" target="_blank" rel="noopener" style="color:var(--cyan);">openrouter.ai → API Keys</a></td></tr>
-              <tr><td><strong>GitHub</strong></td><td>Free</td><td>5,000 req/hr</td><td>GitHub → Settings → Developer Settings → PAT (read-only)</td></tr>
-              <tr><td><strong>Twitter / X</strong></td><td>Free</td><td>Project Bearer Token</td><td><a href="https://developer.twitter.com" target="_blank" rel="noopener" style="color:var(--cyan);">developer.twitter.com</a> (attach App to Project)</td></tr>
-              <tr><td><strong>VirusTotal</strong></td><td>Free</td><td>500 lookups/day, 4/min</td><td><a href="https://www.virustotal.com" target="_blank" rel="noopener" style="color:var(--cyan);">virustotal.com → API Key</a></td></tr>
-              <tr><td><strong>Shodan</strong></td><td>Free</td><td>Free account query key</td><td><a href="https://www.shodan.io" target="_blank" rel="noopener" style="color:var(--cyan);">shodan.io → My Account</a></td></tr>
-              <tr><td><strong>AbuseIPDB</strong></td><td>Free</td><td>1,000 checks/day</td><td><a href="https://www.abuseipdb.com" target="_blank" rel="noopener" style="color:var(--cyan);">abuseipdb.com → API</a></td></tr>
-              <tr><td><strong>AlienVault OTX</strong></td><td>Free</td><td>10,000 req/day</td><td><a href="https://otx.alienvault.com" target="_blank" rel="noopener" style="color:var(--cyan);">otx.alienvault.com → Settings</a></td></tr>
-              <tr><td><strong>abuse.ch</strong></td><td>Free</td><td>Unlimited public API</td><td>No key required</td></tr>
-              <tr><td><strong>NVD / CVE</strong></td><td>Free</td><td>~50 req / 30s</td><td>No key required</td></tr>
-              <tr><td><strong>BreachDirectory</strong></td><td>Optional</td><td>RapidAPI subscription</td><td><a href="https://rapidapi.com/rohan-patra/api/breachdirectory" target="_blank" rel="noopener" style="color:var(--cyan);">RapidAPI X-RapidAPI-Key</a></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="walkthrough">
-        <h2>11-Page UI Walkthrough</h2>
-        <ol>
-          <li><strong>Login:</strong> JWT authentication with forced password rotation on initial sign-in.</li>
-          <li><strong>Dashboard:</strong> Live collector health status pills, profile/correlation counters, recent activity, and 14-day trend chart.</li>
-          <li><strong>Settings:</strong> Centralized MongoDB-backed API key management for OSINT, CTI, and OpenRouter.</li>
-          <li><strong>Data Collection:</strong> Switch between <em>Complete Profiling</em> (all 8 sources) and <em>Selective Profiling</em> with live per-platform progress.</li>
-          <li><strong>Data Correlation:</strong> Choose identifier, correlation mode, and cloud/offline AI engine to unify raw OSINT.</li>
-          <li><strong>Data Preview:</strong> Inspect raw collector JSON per platform and final correlation documents.</li>
-          <li><strong>Threat Intelligence:</strong> Create named Investigations, analyze IPs/domains/URLs/hashes/CVEs across all 6 feeds simultaneously, and search NVD by keyword.</li>
-          <li><strong>Node Visualization:</strong> Cytoscape interactive graph with dual OSINT &amp; CTI modes, investigation scope dropdown, pan/zoom, and node inspection panels.</li>
-          <li><strong>Intelligence Reports:</strong> Generate OSINT profile narratives, multi-IOC CTI investigation summaries, or single-IOC deep dives and export to dark-themed PDF or JSON.</li>
-          <li><strong>Data Management:</strong> Real-time document counters, selective OSINT/CTI cleanup, and a confirmed Danger Zone reset.</li>
-          <li><strong>About:</strong> Platform overview, architecture reference, and stack diagnostics.</li>
-        </ol>
-      </section>
-
-      <section id="query-syntax">
-        <h2>Multi-Handle Query Syntax</h2>
-        <p>When targets use different usernames across platforms, supply semicolon-separated key/value pairs in the <strong>Username</strong> input:</p>
-        <div class="code-card">
-          <div class="code-head"><span>Per-Platform Alias Mapping</span></div>
-          <pre class="code-body">generic=furious-05;github=furious-05;snapchat=furious.snap;reddit=furiousR</pre>
-        </div>
-        <p style="margin-top: 12px;">If you only know a single handle, paste it into <strong>Username</strong>, <strong>Fullname</strong>, and <strong>Keyword</strong> so DuckDuckGo and Medium collectors also receive rich search input.</p>
-      </section>
-
-      <section id="correlation-modes">
-        <h2>AI Correlation Modes</h2>
-        <ul>
-          <li><strong>Fast:</strong> Quick synthesis using reduced context for rapid triage.</li>
-          <li><strong>Deep:</strong> Full cross-platform context (recommended for final investigations).</li>
-          <li><strong>Deep Clean:</strong> Cleans each platform's collected payload individually before correlation to suppress false positives.</li>
-          <li><strong>Self-Defined:</strong> Supply a custom analyst prompt to guide correlation focus.</li>
-        </ul>
-      </section>
-
-      <section id="docker-commands">
-        <h2>Useful Docker Commands</h2>
+      <section id="cli">
+        <h2>Terminal CLI Commands</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr><th>Command</th><th>Purpose</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>docker compose up -d</code></td><td>Start frontend, backend, and MongoDB</td></tr>
-              <tr><td><code>docker compose down</code></td><td>Stop containers while preserving MongoDB volumes</td></tr>
-              <tr><td><code>docker compose down -v</code></td><td>Stop containers and wipe database (resets credentials)</td></tr>
-              <tr><td><code>docker compose logs backend --tail=50</code></td><td>Inspect Flask/Gunicorn backend logs</td></tr>
-              <tr><td><code>docker compose exec backend pip install -r requirements-local-ai.txt</code></td><td>Add local FLAN support to a running standard container</td></tr>
+              <tr><td><code>shadowhorn</code></td><td>First-time setup wizard, or start containers and show live URLs</td></tr>
+              <tr><td><code>shadowhorn scan &lt;target&gt; [--open] [--json]</code></td><td>Fast username (454 sites), email, or domain recon from your shell</td></tr>
+              <tr><td><code>shadowhorn profile &lt;target&gt; [--open]</code></td><td>Create a Unified Target Profile and open its linked Graph Case</td></tr>
+              <tr><td><code>shadowhorn doctor [--fix]</code></td><td>Verify Docker daemon, Compose v2, ports, config, and backend health</td></tr>
+              <tr><td><code>shadowhorn creds [--reveal] / reset</code></td><td>Show credentials or rotate the admin password inside MongoDB</td></tr>
+              <tr><td><code>shadowhorn status / stop / restart / upgrade</code></td><td>Manage the Docker stack while preserving all MongoDB data volumes</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
+      <section id="api-keys">
+        <h2>Optional API Keys</h2>
+        <p style="color:var(--text-muted);">Core OSINT and CTI modules run keyless out of the box. Add optional free-tier keys in <strong>Settings &rarr; API Keys</strong> inside the web UI:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Service</th><th>Cost</th><th>Used For</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Google Gemini</strong></td><td>Free tier</td><td>AI Graph Analyst, Target Profile Assessment, Correlation</td></tr>
+              <tr><td><strong>OpenRouter</strong></td><td>Free + PAYG</td><td>Route to Claude, Gemini, GPT-4o Mini, DeepSeek via one key</td></tr>
+              <tr><td><strong>Anthropic / OpenAI</strong></td><td>BYO Key</td><td>Direct Claude or GPT model calls</td></tr>
+              <tr><td><strong>GitHub PAT</strong></td><td>Free (5,000 req/hr)</td><td>Higher GitHub API quota for deep repo &amp; commit mining</td></tr>
+              <tr><td><strong>VirusTotal</strong></td><td>Free (500/day)</td><td>60+ AV reputation checks for hashes, URLs, domains, IPs</td></tr>
+              <tr><td><strong>Shodan</strong></td><td>Free account</td><td>Deep service banners (keyless InternetDB fallback runs automatically)</td></tr>
+              <tr><td><strong>AbuseIPDB / OTX</strong></td><td>Free (1k–10k/day)</td><td>IP abuse confidence scores and threat pulses</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="modules">
+        <h2>Web UI Modules</h2>
+        <ol>
+          <li><strong>Recon Suite:</strong> Standalone keyless Username (454 sites), Email Intel, and Domain &amp; Infrastructure Recon with 1-click Open in Graph.</li>
+          <li><strong>Target Profiler:</strong> Persistent target dossiers combining multi-stage recon, risk scoring, analyst notes, tags, manual artifacts, and Graph Case sync.</li>
+          <li><strong>Entity Graph:</strong> Interactive Cytoscape Tree/Sub-Tree &amp; Force graphs with 25+ inline SVG platform logos, collapsible sub-trees, live pivots, AI Analyst panel, and HTML/Markdown/JSON/PNG export.</li>
+          <li><strong>Collection:</strong> 12-source batch OSINT collector with 1-click Start Collection, structured status badges, and MongoDB persistence.</li>
+          <li><strong>Correlation:</strong> Fast, Deep, Deep Clean (SSE streaming), and Self-Defined AI correlation modes with existing-identifier dropdown.</li>
+          <li><strong>Threat Intelligence:</strong> Named CTI investigations, simultaneous 7-feed IOC enrichment (including CISA KEV + EPSS), NVD CVE search, and STIX 2.1 / CSV / PDF exports.</li>
+          <li><strong>Reports &amp; Data Management:</strong> Dark-themed PDF executive reports plus granular MongoDB cleanup controls.</li>
+        </ol>
+      </section>
+
+      <section id="query-syntax">
+        <h2>Per-Platform Alias Syntax</h2>
+        <p style="color:var(--text-muted);">When a subject uses different handles across sites, pass semicolon-separated overrides in Collection:</p>
+        <div class="code-card">
+          <div class="code-head"><span>Multi-Handle Input</span></div>
+          <pre class="code-body">generic=alice;github=alice-dev;reddit=alice_sec;snapchat=alice.snap</pre>
+        </div>
+      </section>
+
+      <section id="offline-ai">
+        <h2>Offline Local FLAN AI</h2>
+        <p style="color:var(--text-muted);">For air-gapped environments that cannot send data to external LLMs, build with local Torch + <code>flan-t5-small</code> (~6.55 GB total, requires 4 GB+ RAM):</p>
+        <div class="code-card">
+          <div class="code-head">
+            <span>Offline Build</span>
+            <button class="copy-btn" type="button" data-copy="doc-offline">Copy</button>
+          </div>
+          <pre class="code-body" id="doc-offline">INSTALL_LOCAL_AI=true docker compose build --no-cache
+GUNICORN_WORKERS=1 GUNICORN_TIMEOUT=600 docker compose up -d</pre>
+        </div>
+      </section>
+
+      <section id="testing">
+        <h2>Unit &amp; Live Docker E2E Smoke Testing</h2>
+        <div class="code-card">
+          <div class="code-head">
+            <span>Run All Automated Verification Suites</span>
+            <button class="copy-btn" type="button" data-copy="doc-tests">Copy</button>
+          </div>
+          <pre class="code-body" id="doc-tests"># 1. Backend unit tests (63 tests)
+docker compose exec backend python -m unittest discover -s tests -v
+
+# 2. Go CLI unit tests (16 tests)
+cd cli &amp;&amp; go vet ./... &amp;&amp; go test -race -v ./...
+
+# 3. Live 20-check Docker E2E smoke test (all 12 collectors, profiler, graph cases)
+docker compose exec backend python scripts/smoke_e2e.py \
+  --url http://frontend:80 --username shadowhorn --password &lt;your-password&gt;</pre>
+        </div>
+      </section>
+
       <section id="troubleshooting">
         <h2>Troubleshooting</h2>
-        <h3>GitHub collector returns HTTP 401</h3>
-        <p>Your Personal Access Token is invalid or expired. Generate a new read-only token (<code>repo</code>, <code>read:user</code>) in GitHub Developer Settings and update it in ShadowHorn Settings.</p>
-
-        <h3>Twitter shows <code>client-not-enrolled</code></h3>
-        <p>In the Twitter Developer Portal, create a <strong>Project</strong> and attach your Developer App to it, then use that App's Bearer Token.</p>
-
-        <h3>Local FLAN worker killed (OOM)</h3>
-        <p>Ensure <code>GUNICORN_WORKERS=1</code> is set so the model is loaded once, and verify the host has at least 4 GB of free RAM.</p>
-
-        <h3>Still logged in after container rebuild</h3>
-        <p>MongoDB data persists in Docker volumes. Run <code>docker compose down -v</code> if you intentionally want a clean database with default credentials.</p>
+        <ul>
+          <li><strong>Docker Compose v2 missing on Linux/Kali:</strong> Run <code>shadowhorn doctor --fix</code> or follow the interactive bootstrap prompt on <code>shadowhorn init</code>.</li>
+          <li><strong>GitHub 403 rate limit:</strong> Unauthenticated GitHub API requests are limited to 60/hr. Add a free read-only PAT in <strong>Settings &rarr; API Keys</strong> for 5,000 req/hr.</li>
+          <li><strong>DuckDuckGo HTML throttling in Docker:</strong> ShadowHorn automatically falls back to keyless public JSON search APIs (DuckDuckGo Instant Answer, Wikipedia, Hacker News) and displays a clear partial-source notice.</li>
+          <li><strong>Forgot admin password:</strong> Run <code>shadowhorn creds reset</code> (or reset via MongoDB in manual installs).</li>
+        </ul>
       </section>
     </article>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-bottom" style="border-top: 0; padding-top: 0;">
-      <div>ShadowHorn v1.0.0 Documentation • <a href="./" style="color: var(--cyan);">Back to Home</a></div>
-      <div><a href="https://github.com/ShadowHorn-io/ShadowHorn" target="_blank" rel="noopener">GitHub</a> • <a href="https://discord.gg/AxBskSe5Yb" target="_blank" rel="noopener">Discord</a></div>
+    <div class="container footer-inner">
+      <div>ShadowHorn &middot; MIT License</div>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="https://github.com/ShadowHorn-io/ShadowHorn" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://discord.gg/AxBskSe5Yb" target="_blank" rel="noopener">Discord</a>
+      </div>
     </div>
   </footer>
 
